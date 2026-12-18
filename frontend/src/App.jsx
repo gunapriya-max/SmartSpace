@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import Layout from './components/Layout';
 import LoginPage from './pages/LoginPage';
+import ForgotPasswordPage from './pages/ForgotPasswordPage';
+import ResetPasswordPage from './pages/ResetPasswordPage';
 import DashboardPage from './pages/DashboardPage';
 import SpaceManagementPage from './pages/SpaceManagementPage';
 import CameraManagementPage from './pages/CameraManagementPage';
@@ -50,6 +52,12 @@ function AppRoutes() {
   }
 
   if (!user) {
+    if (currentPath === '/forgot-password') {
+      return <ForgotPasswordPage onNavigate={navigate} />;
+    }
+    if (currentPath === '/reset-password') {
+      return <ResetPasswordPage onNavigate={navigate} />;
+    }
     if (currentPath !== '/login') {
       window.history.replaceState({}, '', '/login');
     }
@@ -58,6 +66,7 @@ function AppRoutes() {
         onLoginSuccess={(loggedInUser) =>
           navigate(getDashboardForRole(loggedInUser.role))
         }
+        onForgotPassword={() => navigate('/forgot-password')}
       />
     );
   }

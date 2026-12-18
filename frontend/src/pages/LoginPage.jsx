@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 
-export default function LoginPage({ onLoginSuccess }) {
+export default function LoginPage({ onLoginSuccess, onForgotPassword }) {
   const { login } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -88,6 +88,16 @@ export default function LoginPage({ onLoginSuccess }) {
                 disabled={loading}
               >
                 {showPassword ? 'Hide' : 'Show'}
+              </button>
+            </div>
+            <div style={{ textAlign: 'right', marginTop: '0.4rem' }}>
+              <button
+                type="button"
+                className="toggle-password-btn"
+                style={{ position: 'static', padding: 0 }}
+                onClick={onForgotPassword}
+              >
+                Forgot Password?
               </button>
             </div>
           </div>
