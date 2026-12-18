@@ -1,0 +1,27 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+build/
+*.db
+*.sqlite
+*.sqlite3
+.DS_Store
+
+# Local database and backups
+database/
+*.db
+*.sqlite
+*.sqlite3
+*.bak
+*.backup
+
+# Uploaded user content
+backend/uploads/*
+!backend/uploads/.gitkeep
+
