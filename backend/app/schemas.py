@@ -4,6 +4,24 @@ from pydantic import BaseModel, Field, field_validator
 
 RoleType = Literal["Admin", "HOD", "Staff"]
 
+SpaceType = Literal[
+    "Classroom",
+    "Computer Lab",
+    "Science Lab",
+    "Electronics Lab",
+    "Laboratory",
+    "Seminar Hall",
+    "Auditorium",
+    "Conference Room",
+    "Meeting Room",
+    "Library",
+    "Digital Library",
+    "Research Lab",
+    "Faculty Room",
+    "Discussion Room",
+    "Innovation Centre",
+]
+
 
 def _validate_email(value: str) -> str:
     cleaned = value.strip().lower()
@@ -258,25 +276,6 @@ class ForgotPasswordRequest(BaseModel):
 class ResetPasswordRequest(BaseModel):
     token: str = Field(..., min_length=10)
     new_password: str = Field(..., min_length=6, max_length=100)
-
-
-SpaceType = Literal[
-    "Classroom",
-    "Computer Lab",
-    "Science Lab",
-    "Electronics Lab",
-    "Laboratory",
-    "Seminar Hall",
-    "Auditorium",
-    "Conference Room",
-    "Meeting Room",
-    "Library",
-    "Digital Library",
-    "Research Lab",
-    "Faculty Room",
-    "Discussion Room",
-    "Innovation Centre",
-]
 
 
 class SpaceCreate(BaseModel):
