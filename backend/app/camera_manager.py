@@ -2,7 +2,10 @@ import threading
 import time
 from typing import Dict, List
 
-import cv2
+try:
+    import cv2
+except ImportError:
+    cv2 = None
 
 
 class CameraManager:
@@ -11,6 +14,8 @@ class CameraManager:
         self._active_cameras: Dict[int, dict] = {}
 
     def detect_available_devices(self, max_index: int = 5) -> List[dict]:
+        if cv2 is None:
+            return []
         devices = []
         with self._lock:
             in_use_indexes = {
@@ -36,6 +41,10 @@ class CameraManager:
         return devices
 
     def start_camera(self, camera_id: int, device_index: int) -> None:
+        if cv2 is None:
+            raise RuntimeError(
+                "OpenCV (cv2) is not available in this environment. Local webcam processing requires running the backend locally."
+            )
         with self._lock:
             if camera_id in self._active_cameras:
                 return
@@ -77,6 +86,8 @@ class CameraManager:
             return camera_id in self._active_cameras
 
     def read_jpeg_frame(self, camera_id: int):
+        if cv2 is None:
+            return None
         with self._lock:
             info = self._active_cameras.get(camera_id)
             if not info:

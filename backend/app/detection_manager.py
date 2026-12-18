@@ -4,7 +4,10 @@ import time
 from datetime import datetime, timezone
 from typing import Dict, Optional
 
-import cv2
+try:
+    import cv2
+except ImportError:
+    cv2 = None
 
 from .camera_manager import camera_manager
 from .database import SessionLocal
@@ -86,6 +89,10 @@ class DetectionManager:
         camera_name: str,
         space_name: str,
     ) -> None:
+        if cv2 is None:
+            raise RuntimeError(
+                "OpenCV (cv2) is not available in this environment. AI detection requires running the backend locally."
+            )
         with self._lock:
             if camera_id in self._workers and self._workers[camera_id]["running"]:
                 return

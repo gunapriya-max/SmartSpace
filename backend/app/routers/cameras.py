@@ -270,7 +270,13 @@ def test_camera_connection(
     payload: ConnectionTestRequest,
     _current_user: User = Depends(require_roles(["Admin", "HOD"])),
 ):
-    import cv2
+    try:
+        import cv2
+    except ImportError:
+        return {
+            "connected": False,
+            "message": "OpenCV (cv2) is not available in this serverless environment.",
+        }
 
     cap = cv2.VideoCapture(payload.device_index)
     try:
